@@ -6,31 +6,6 @@ const path=require("node:path");
 const publicRoot=path.resolve(__dirname,"../public");
 // The installer, portable ZIP and checksums share one verified release tag.
 const version="0.2.5";
-// Only the former project Pages site moves. Keep local previews and other
-// deployments independent, and leave existing asset URLs available.
-const formerSite="https://izekkiel.github.io/cqol-site/";
-const destination="https://izekiel.dev/cqol/";
-function redirectPage() {
-  return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <title>Codex QoL — Floating widgets for Windows</title>
-  <link rel="canonical" href="${destination}">
-  <meta property="og:url" content="${destination}">
-  <meta property="og:title" content="Codex QoL — Floating widgets for Windows">
-  <meta property="og:image" content="${formerSite}assets/social.png">
-  <script>location.replace("${destination}" + location.hash)</script>
-  <noscript><meta http-equiv="refresh" content="0; url=${destination}"></noscript>
-</head>
-<body>
-  <p>Codex QoL has moved to <a href="${destination}">izekiel.dev/cqol/</a>.</p>
-</body>
-</html>
-`;
-}
 const publish=[
   "index.html","site.css","widgets.css","samples.js","board.js","site.js",
   "assets/alpine-704.webp","assets/alpine-1024.webp","assets/alpine-1728.webp",
@@ -45,6 +20,10 @@ function build(repo,site,output,hasRelease=false) {
   const domain=owner.toLowerCase()+".github.io";
   const expected="https://"+domain+"/"+(project.toLowerCase()===domain?"":project+"/");
   if (!site || site.replace(/\/+$/,"")+"/"!==expected) throw Error("Review the configured Pages URL. Only the repository's default GitHub Pages URL is supported.");
+  // The custom domain proxies these same files. Serve a complete site on both
+  // hosts and redirect only when the browser is on the legacy Pages address.
+  const legacy=expected==="https://izekkiel.github.io/cqol-site/";
+  const canonical=legacy?"https://izekiel.dev/cqol/":expected;
   const source="https://github.com/"+repo;
   const release=source+"/releases/tag/v"+version;
   const assets=source+"/releases/download/v"+version+"/";
@@ -56,13 +35,15 @@ function build(repo,site,output,hasRelease=false) {
     if(!fs.lstatSync(sourcePath).isFile() || fs.realpathSync(sourcePath)!==path.join(fs.realpathSync(publicRoot),file))
       throw Error("Invalid source asset");
     let bytes=fs.readFileSync(sourcePath);
-    if(file==="index.html" && expected===formerSite) {
-      bytes=Buffer.from(redirectPage());
-    } else if(file==="index.html") {
+    if(legacy && file==="site.js") {
+      const redirect='if (location.hostname === "izekkiel.github.io" && ["/cqol-site/", "/cqol-site/index.html"].includes(location.pathname)) location.replace("https://izekiel.dev/cqol/" + location.hash);\n';
+      bytes=Buffer.concat([Buffer.from(redirect),bytes]);
+    }
+    if(file==="index.html") {
       let html=bytes.toString("utf8")
         .replace("<!-- Canonical and social image URLs are set by the verified Pages build. -->",[
-          '<link rel="canonical" href="'+expected+'">',
-          '<meta property="og:url" content="'+expected+'">',
+          '<link rel="canonical" href="'+canonical+'">',
+          '<meta property="og:url" content="'+canonical+'">',
           '<meta property="og:image" content="'+expected+'assets/social.png">',
           '<meta name="twitter:image" content="'+expected+'assets/social.png">',
           '<meta property="og:image:width" content="1280">',
@@ -78,6 +59,7 @@ function build(repo,site,output,hasRelease=false) {
           '<a id="release-source" href="'+source+'">View on GitHub</a>')
         .replace("This is a preview. A public Windows download and GitHub repository have yet to be confirmed.",
           hasRelease ? "Version "+version+" · Unsigned preview. Open the installer, choose Install, then find Codex QoL in your Start menu." : "This is a preview. A public Windows download is not available on this site yet.");
+      if(legacy) html=html.replace('src="site.js?v=2"','src="site.js?v=3"');
       if(hasRelease) {
         html=html.replaceAll('data-download href="#download"','data-download href="'+windows+'" aria-describedby="release-copy"')
           .replace("<!-- Windows preview details -->",'<div class="downloads"><a class="version-link" href="#download">v'+version+' · Unsigned installer</a>'+
@@ -85,7 +67,7 @@ function build(repo,site,output,hasRelease=false) {
         if(html.split('href="'+windows+'"').length!==4 || html.split('href="'+zip+'"').length!==3 || !html.includes(checksums))
           throw Error("Missing the Windows installer, portable ZIP or checksums");
       }
-      if (!html.includes('href="'+expected+'"') || (html.match(/data-github href="https:/g)||[]).length!==3)
+      if (!html.includes('href="'+canonical+'"') || (html.match(/data-github href="https:/g)||[]).length!==3)
         throw Error("GitHub links did not build");
       bytes=Buffer.from(html);
     }
