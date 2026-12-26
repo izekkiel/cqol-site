@@ -8,7 +8,14 @@
     menu.setAttribute("aria-expanded",String(open));
     nav.classList.toggle("open",open);
   }
-  menu.onclick=()=>menuState(!nav.classList.contains("open"));
+  menu.onclick=e=>{
+    const opening=!nav.classList.contains("open");
+    menuState(opening);
+    if(opening && e.detail===0) nav.querySelector("a").focus();
+  };
+  document.addEventListener("focusin",e=>{
+    if(nav.classList.contains("open") && !nav.contains(e.target) && !menu.contains(e.target)) menuState(false);
+  });
   document.addEventListener("click",e=>{ if (!menu.contains(e.target)) menuState(false); });
   document.addEventListener("keydown",e=>{
     if (e.key==="Escape" && nav.classList.contains("open")) { menuState(false); menu.focus(); }
@@ -142,7 +149,7 @@
   play.onclick=()=>playing ? stop() : start();
   find("#replay").onclick=()=>{reset(null,true);start();};
   find("#reset").onclick=()=>reset(null);
-  find("#watch").onclick=find("#try").onclick=()=>open(null,true);
+  find("#try").onclick=()=>open(null,true);
   find("#explore").onclick=()=>open(null);
   all("[data-sample]").forEach(b=>b.onclick=()=>open(b.dataset.sample));
   dialog.querySelector(".close").onclick=()=>dialog.close();

@@ -37,6 +37,8 @@ run(async({page,out,base,browser})=>{
     assert.equal(await find("#hero .list").evaluate(x=>x.scrollHeight-x.clientHeight),0,label+" chat list");
   }
   await checkLayout("reference");
+  assert.equal(await find(".ctas .button").count(),1);
+  assert.equal(await find(".ctas [data-download]").innerText(),"Download for Windows");
   assert.equal(await state(mc),"Compact");
   await drag(mc+" .grip",70,55);
   assert.equal(await state(mc),"Compact");
@@ -68,7 +70,7 @@ run(async({page,out,base,browser})=>{
   }
   console.log("PASS  Drag, resize, keyboard, click, restore, bounds and all three hero widgets");
   const live="#demo [data-kind=mission]";
-  await tap("#watch");
+  await tap("#try");
   assert.equal(await find("#play").innerText(),"Pause");
   await tap("#play");const time=await find("#demo .clock").innerText();
   await page.waitForTimeout(1100); assert.equal(await find("#demo .clock").innerText(),time);
@@ -93,10 +95,10 @@ run(async({page,out,base,browser})=>{
   assert.match(await find("#demo .clock").innerText(),/04:(29|3\d)/);
   assert.match(await find(live).innerText(),/Just now/);
   await keys("Escape"); assert(!await find("#playground").isVisible());
-  await page.waitForFunction(()=>document.activeElement===document.querySelector("#watch"));
+  await page.waitForFunction(()=>document.activeElement===document.querySelector("#try"));
   console.log("PASS  Guided transitions, controls, 4 presets, theme, visibility, completion and focus return");
   await page.emulateMedia({reducedMotion:"reduce"});
-  await tap("#watch");assert.equal(await find("#play").innerText(),"Play");await keys("Escape");
+  await tap("#try");assert.equal(await find("#play").innerText(),"Play");await keys("Escape");
   for(const key of ["context","limits","agents"]){
     await tap('[data-sample="'+key+'"]'); assert(await find('#demo [data-kind="'+key+'"]').isVisible());
     if(key==="context") assert((await find("#demo").innerText()).includes("64%"));
@@ -133,20 +135,32 @@ run(async({page,out,base,browser})=>{
   const mobile=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},deviceScaleFactor:1});
   await mobile.goto(base);
   await mobile.emulateMedia({reducedMotion:"reduce"});
+  await mobile.focus("#menu");
+  await mobile.keyboard.press("Enter");
+  assert.equal(await mobile.evaluate(()=>document.activeElement.hash),"#widgets");
+  await mobile.keyboard.press("Tab");
+  assert.equal(await mobile.evaluate(()=>document.activeElement.hash),"#themes");
+  await mobile.keyboard.press("Escape");
+  assert.equal(await mobile.evaluate(()=>document.activeElement.id),"menu");
+  assert(!await mobile.isVisible("#navigation"));
   await mobile.tap("#menu"); await mobile.tap("#navigation a[href='#widgets']");
   assert(mobile.url().endsWith("#widgets"));
   assert(!await mobile.isVisible("#navigation"));
   await mobile.tap("[data-sample=agents]");
   await mobile.tap("dialog .close");
   await mobile.tap("footer .brand");
-  await mobile.tap("#watch");
+  await mobile.locator("#try").scrollIntoViewIfNeeded();
+  await mobile.tap("#try");
   await mobile.selectOption("#layout","Wide");
   assert(await mobile.isVisible("#demo .wide-wrap"));
   await mobile.tap("dialog .close");
   const touch=await mobile.context().newCDPSession(mobile);
   await mobile.evaluate(()=>scrollTo(0,0));
   const send=(type,y)=>touch.send("Input.dispatchTouchEvent",{type,touchPoints:y?[{x:160,y}]:[]});
-  await send("touchStart",505); for(let y=500;y>240;y-=25)await send("touchMove",y);await send("touchEnd");
+  // Start on a non-draggable row. The timer header also supports intentional touch dragging.
+  const row=await mobile.locator("#hero .list").boundingBox();
+  const start=Math.round(row.y+22);
+  await send("touchStart",start); for(let y=start-5;y>start-265;y-=25)await send("touchMove",y);await send("touchEnd");
   await mobile.waitForFunction(()=>scrollY>50);
   await mobile.close();
   console.log("PASS  Touch scroll, phone navigation and compact-screen playground");

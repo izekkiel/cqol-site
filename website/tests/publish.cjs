@@ -22,7 +22,7 @@ for (const released of [true,false]) {
   assert.equal((html.match(/data-github href="https:/g)||[]).length,3);
   assert.equal((html.match(/releases\/latest/g)||[]).length,released?2:0);
   assert.equal((html.match(/data-download href="#download"/g)||[]).length,released?0:2);
-  for (const match of html.matchAll(/(?:src|href)="(?!https?:|#)([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1])));
+  for (const match of html.matchAll(/(?:src|href)="(?!https?:|#)([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1].split("?")[0])));
   assert(!fs.readdirSync(root,{recursive:true}).some(f=>/\.(cs|exe|zip|csproj|dll|json[l]?)$/i.test(f)));
   assert.throws(()=>build(repo,url,root,released));
 }

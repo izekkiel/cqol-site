@@ -2,7 +2,7 @@
 
 ![Codex QoL](website/readme.png)
 
-Try the floating widgets for Windows with sample chats in your browser. Drag a panel, use the keyboard controls or choose **Watch demo** to try all four Mission Control layouts. This repository contains only the website. Windows downloads are unavailable during this preview.
+Try the floating widgets for Windows with sample chats in your browser. Drag a panel, use the keyboard controls or choose **Try the widget playground** to explore all four Mission Control layouts. This repository contains only the website. Windows downloads are unavailable during this preview.
 
 This static site contains a local simulation. No production script reads desktop sessions, sends requests for visitor data or uses analytics. GitHub Pages logs visitor IP addresses for security as described in [its hosting documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 

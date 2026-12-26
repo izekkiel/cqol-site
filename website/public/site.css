@@ -71,9 +71,7 @@ h1, h2, .tile strong { font-family: var(--display); font-weight: 695; line-heigh
 h1 { font-size: 74px; font-weight: 715; line-height: 1.035; letter-spacing: -.048em; margin-block: 19px 14px; color: #fdfdff; }
 h1 span { padding-right: .075em; letter-spacing: -.039em; color: #a9b0fc; background: linear-gradient(95deg,#88d6ff,#9baffd 44%,#caa7ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .lead { font-size: 25px; line-height: 1.33; letter-spacing: .01em; width: 96%; max-width: 482px; text-wrap: balance; margin: 0 0 30px 2px; }
-.ctas { gap: 13px; }
 .ctas .primary { min-width: 300px; padding-inline: 18px; }
-.ctas #watch { min-width: 186px; gap: 11px; padding-inline: 18px; }
 .local { color: #d8dfeb; margin: 14px 0 0 6px; }
 .local span { margin-inline: 8px; }
 .hero-board { position: absolute !important; right: -16px; top: 36px; width: calc(100% - 510px); height: 498px; }
@@ -215,7 +213,6 @@ dialog::backdrop { backdrop-filter: blur(8px); background: #020917bc; }
   .top-actions .button { min-height: 38px; font-size: 14px; border-radius: 10px; padding-inline: 10px; gap: 6px; }
   .top-actions { gap: 5px; }
   .lead { font-size: 20px; }
-  .ctas { flex-direction: column; gap: 12px; }
   .ctas .button { width: min(100%,320px); }
   .hero-board { height: 589px; }
   .sky { height: 1120px; }
