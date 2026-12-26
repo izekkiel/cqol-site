@@ -20,7 +20,13 @@ for (const released of [true,false]) {
     assert(image.includes('fill-rule="evenodd"')&&!/<script|<image|<text|\shref=/i.test(image));
   }
   assert.equal((html.match(/data-github href="https:/g)||[]).length,3);
-  assert.equal((html.match(/releases\/latest/g)||[]).length,released?2:0);
+  const download="https://github.com/"+repo+"/releases/download/v0.2.3/";
+  assert.equal(html.split('href="'+download+'CodexQoL-win-x64.zip"').length-1,released?3:0);
+  assert.equal(html.includes('href="'+download+'SHA256SUMS.txt"'),released);
+  assert.equal(html.includes('href="https://github.com/'+repo+'/releases/tag/v0.2.3"'),released);
+  assert.equal(html.includes("v0.2.3 · Unsigned preview"),released);
+  assert(!html.includes("Mission Control is a development preview"));
+  if(!released) assert(!html.includes("/releases/"));
   assert.equal((html.match(/data-download href="#download"/g)||[]).length,released?0:2);
   for (const match of html.matchAll(/(?:src|href)="(?!https?:|#)([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1].split("?")[0])));
   assert(!fs.readdirSync(root,{recursive:true}).some(f=>/\.(cs|exe|zip|csproj|dll|json[l]?)$/i.test(f)));

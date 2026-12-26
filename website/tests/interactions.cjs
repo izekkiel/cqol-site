@@ -113,15 +113,27 @@ run(async({page,out,base,browser})=>{
     const href=await a.getAttribute("href");
     assert(href && (href.startsWith("https://github.com/") || await find(href).count()===1));
   }
-  await tap(".ctas [data-download]");assert(page.url().endsWith("#download"));
   if(process.env.CQOL_TEST_PAGES==="1"){
     const repository="https://github.com/izekkiel/cqol-site";
-    for(const link of await find("[data-github],#release-source").all())
+    for(const link of await find("[data-github]").all())
       assert.equal(await link.getAttribute("href"),repository);
     assert.equal(await find("link[rel=canonical]").getAttribute("href"),"https://izekkiel.github.io/cqol-site/");
-    assert.equal(await find("[data-download][href='#download']").count(),2);
-    assert((await find("#release-copy").innerText()).includes("not available"));
+    if(process.env.HAS_WINDOWS_RELEASE==="true"){
+      const assets=repository+"/releases/download/v0.2.3/";
+      const links=await find("[data-download],#release-zip").all();
+      assert.equal(links.length,3);
+      for(const link of links) assert.equal(await link.getAttribute("href"),assets+"CodexQoL-win-x64.zip");
+      assert.equal(await find("#checksum").getAttribute("href"),assets+"SHA256SUMS.txt");
+      assert.equal(await find("#release-source").getAttribute("href"),repository+"/releases/tag/v0.2.3");
+      assert((await find("#release-copy").innerText()).includes("Unsigned preview"));
+      await tap(".version-link");assert(page.url().endsWith("#download"));
+    } else {
+      assert.equal(await find("[data-download][href='#download']").count(),2);
+      assert((await find("#release-copy").innerText()).includes("not available"));
+      await tap(".ctas [data-download]");assert(page.url().endsWith("#download"));
+    }
   } else {
+    await tap(".ctas [data-download]");assert(page.url().endsWith("#download"));
     await tap("footer .repo");assert(page.url().endsWith("#download"));
   }
   await tap("footer .brand");

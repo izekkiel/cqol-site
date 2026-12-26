@@ -48,13 +48,14 @@
 <main id="main">
   <section class="hero page-width" aria-labelledby="headline">
     <div class="pitch">
-      <p class="eyebrow"><span class="dot mint"></span>Free &amp; open source</p>
+      <p class="eyebrow"><span class="dot mint"></span>Free · MIT licensed</p>
       <h1 id="headline">Your Codex,<br><span>at a glance.</span></h1>
       <p class="lead">Track tasks, usage and context across chats with floating widgets for Windows.</p>
       <div class="ctas">
         <a class="button primary" data-download href="#download"><i data-icon="windows"></i>Download for Windows</a>
       </div>
       <p class="local">Runs locally <span>·</span> No telemetry</p>
+      <!-- Windows preview details -->
     </div>
     <div class="board hero-board" id="hero" role="group" aria-label="Interactive layout with fictional conversations" aria-describedby="key-help">
       <button class="reset" hidden><i data-icon="reset"></i>Reset layout</button>
@@ -101,7 +102,7 @@
       <p class="eyebrow">Windows 11 · x64</p>
       <h2 id="release-heading">Get Codex QoL</h2>
       <p id="release-copy">This is a preview. A public Windows download and GitHub repository have yet to be confirmed.</p>
-      <p id="features-note">The demo uses fictional chats. Mission Control is a development preview.</p>
+      <p id="features-note">The widget playground uses sample chats and never reads your computer.</p>
       <!-- Verified project link -->
     </div>
     <button class="button outline" id="try"><i data-icon="play"></i>Try the demo</button>
@@ -112,16 +113,21 @@
     <h2 id="faq-heading">Common questions</h2>
     <details>
       <summary>What do I need to run it?</summary>
-      <p>The desktop app targets 64-bit Windows 11 and the Codex desktop app. The portable build includes its .NET runtime. You can try the website demo on any device.</p>
+      <p>Use Windows 11 on an x64 PC with the Codex desktop app. The portable ZIP includes .NET. The website demo works on any device.</p>
     </details>
     <details>
       <summary>How do I install a portable build?</summary>
-      <p>Use the official project release only. Extract the full Windows zip to its own folder, then open <code>CodexQoL.exe</code>. Preview builds are unsigned, so Windows may show a warning. Verify the source and the published checksum before opening the app.</p>
+      <p>Download the Windows ZIP and compare its SHA-256 checksum with the one on the release page. Preview builds are unsigned, so Windows may show a warning. Extract the entire ZIP to a folder you plan to keep. Open <code>CodexQoL.exe</code> with the <code>Packages</code> folder beside it.</p>
       <p>Open Codex and choose which widgets to show in the dashboard. Select <b>Edit layout</b> to drag and resize them. Use <b>Done</b> to save the arrangement.</p>
     </details>
     <details>
       <summary>Does it change Codex?</summary>
       <p>Standard mode places separate Windows widgets over Codex without changing its installation. An optional experimental mode can temporarily style the Codex interface through a private debugging pipe. This gives the companion additional control while it is connected. You can keep using the widgets in standard mode.</p>
+    </details>
+    <details>
+      <summary>How do I use the mountain background and glass sidebar?</summary>
+      <p>Prism starts with the Twilight mountains. In <b>Appearance → Background</b>, choose Twilight to keep your existing colors. Choose Clear to see through the CQoL sidebar or Frosted for Windows Acrylic. Check what’s behind your sidebar before sharing your screen.</p>
+      <p>To style ChatGPT too, go to <b>Enhanced Mode → General → Set up shortcut</b>. Read the permissions, save your work and fully quit ChatGPT before opening <b>ChatGPT + CQoL</b>. Compatible ChatGPT windows use Frosted. Your original shortcut stays available.</p>
     </details>
     <details>
       <summary>What can it read?</summary>
@@ -130,23 +136,23 @@
     </details>
     <details>
       <summary>Is it free?</summary>
-      <p>Codex QoL is free and open source under the MIT license. Monitoring makes no additional AI requests. Your usual Codex access and usage limits still apply.</p>
+      <p>Codex QoL is free and MIT licensed. Monitoring makes no additional AI requests. Your usual Codex access and usage limits still apply. The GitHub repository linked here hosts this website. Choose the Windows ZIP on the release page to get the app.</p>
     </details>
     <details>
       <summary>How do I remove it?</summary>
-      <p>Exit Codex QoL from the tray, reopen Codex normally if you used experimental styling, and delete the extracted app folder. To remove settings, saved templates and history too, back up anything you want to keep before removing <code>%LOCALAPPDATA%\CodexQoL</code>. Older installs may use <code>%LOCALAPPDATA%\CodexCompanion</code>. Leave your Codex profile intact.</p>
+      <p>If you enabled Launch with CQoL, choose <b>Enhanced Mode → General → Manage shortcuts → Turn off</b> first. Save work, exit Codex QoL from the tray and reopen ChatGPT normally. Delete the extracted app folder. To remove settings, templates and history too, back up anything you want to keep before removing <code>%LOCALAPPDATA%\CodexQoL</code>. Older installs may use <code>%LOCALAPPDATA%\CodexCompanion</code>. Leave your Codex profile intact.</p>
     </details>
   </section>
 </main>
 <footer class="page-width">
   <a class="brand" href="#top" aria-label="Codex QoL home"><img src="assets/cqol-short.svg" alt="CQoL" width="395" height="118"></a>
-  <p>Independent open-source project. Unaffiliated with OpenAI.</p>
+  <p>Independent project. Unaffiliated with OpenAI.</p>
   <a class="repo" data-github href="#download"><img src="assets/github.svg" width="21" height="21" alt=""> GitHub <i data-icon="external"></i></a>
 </footer>
 
 <dialog id="playground" aria-labelledby="demo-heading" aria-describedby="demo-notice">
   <header class="dialog-head">
-    <div><h2 id="demo-heading">Widget playground</h2><p id="demo-notice">Sample data only. Mission Control is a development preview.</p></div>
+    <div><h2 id="demo-heading">Widget playground</h2><p id="demo-notice">Sample chats only. Try moving and resizing the widgets.</p></div>
     <button class="close" aria-label="Close demo" autofocus><i data-icon="close"></i></button>
   </header>
   <div class="controls">

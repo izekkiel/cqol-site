@@ -4,6 +4,8 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const publicRoot=path.resolve(__dirname,"../public");
+// Keep the ZIP, release notes and checksum on the same verified preview tag.
+const version="0.2.3";
 const publish=[
   "index.html","site.css","widgets.css","samples.js","board.js","site.js",
   "assets/alpine-704.webp","assets/alpine-1024.webp","assets/alpine-1728.webp",
@@ -19,6 +21,9 @@ function build(repo,site,output,hasRelease=false) {
   const expected="https://"+domain+"/"+(project.toLowerCase()===domain?"":project+"/");
   if (!site || site.replace(/\/+$/,"")+"/"!==expected) throw Error("Review the configured Pages URL. Only the repository's default GitHub Pages URL is supported.");
   const source="https://github.com/"+repo;
+  const release=source+"/releases/tag/v"+version;
+  const assets=source+"/releases/download/v"+version+"/";
+  const windows=assets+"CodexQoL-win-x64.zip";
   const data=publish.map(file=>{
     const sourcePath=path.join(publicRoot,file);
     if(!fs.lstatSync(sourcePath).isFile() || fs.realpathSync(sourcePath)!==path.join(fs.realpathSync(publicRoot),file))
@@ -36,10 +41,19 @@ function build(repo,site,output,hasRelease=false) {
           '<meta property="og:image:alt" content="Codex QoL symbol and wordmark in white on black.">'
         ].join("\n  "))
         .replaceAll('data-github href="#download"','data-github href="'+source+'"')
-        .replace("<!-- Verified project link -->",'<a id="release-source" href="'+source+'">View on GitHub</a>')
+        .replace("<!-- Verified project link -->",hasRelease?
+          '<div class="release-links"><a id="release-zip" href="'+windows+'">Download ZIP</a>'+
+          '<a id="release-source" href="'+release+'">Release notes</a>'+
+          '<a id="checksum" href="'+assets+'SHA256SUMS.txt">SHA-256 checksum</a></div>':
+          '<a id="release-source" href="'+source+'">View on GitHub</a>')
         .replace("This is a preview. A public Windows download and GitHub repository have yet to be confirmed.",
-          hasRelease ? "Find the Windows zip and checksums in the latest release." : "This is a preview. A public Windows download is not available on this site yet.");
-      if(hasRelease) html=html.replaceAll('data-download href="#download"','data-download href="'+source+'/releases/latest"');
+          hasRelease ? "Version "+version+" · Unsigned preview. Extract the entire ZIP, then open CodexQoL.exe." : "This is a preview. A public Windows download is not available on this site yet.");
+      if(hasRelease) {
+        html=html.replaceAll('data-download href="#download"','data-download href="'+windows+'" aria-describedby="release-copy"')
+          .replace("<!-- Windows preview details -->",'<a class="version-link" href="#download">v'+version+' · Unsigned preview</a>');
+        if(html.split('href="'+windows+'"').length!==4 || !html.includes(assets+"SHA256SUMS.txt"))
+          throw Error("Missing the Windows ZIP or checksum");
+      }
       if (!html.includes('href="'+expected+'"') || (html.match(/data-github href="https:/g)||[]).length!==3)
         throw Error("GitHub links did not build");
       bytes=Buffer.from(html);

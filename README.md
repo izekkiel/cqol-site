@@ -2,7 +2,11 @@
 
 ![Codex QoL](website/readme.png)
 
-Try the floating widgets for Windows with sample chats in your browser. Drag a panel, use the keyboard controls or choose **Try the widget playground** to explore all four Mission Control layouts. This repository contains only the website. Windows downloads are unavailable during this preview.
+Try the floating widgets with sample chats on the [Codex QoL website](https://izekkiel.github.io/cqol-site/). Drag a panel, use the keyboard controls or choose **Try the widget playground** to explore all four Mission Control layouts.
+
+[Download Codex QoL 0.2.3 for Windows x64](https://github.com/izekkiel/cqol-site/releases/download/v0.2.3/CodexQoL-win-x64.zip) · [Release notes](https://github.com/izekkiel/cqol-site/releases/tag/v0.2.3) · [SHA-256](https://github.com/izekkiel/cqol-site/releases/download/v0.2.3/SHA256SUMS.txt)
+
+This is an unsigned preview. Compare the ZIP with the published checksum, extract the whole folder and open **CodexQoL.exe**. This repository contains the website. GitHub's automatic source archives contain the website code. The portable Windows app is a separate release attachment.
 
 This static site contains a local simulation. No production script reads desktop sessions, sends requests for visitor data or uses analytics. GitHub Pages logs visitor IP addresses for security as described in [its hosting documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 
@@ -23,7 +27,7 @@ From the repository root use `node website/tools/preview.cjs` with Node 22 or 24
 1. Confirm the intended public repository, default branch, access and any existing site or custom domain. Preserve existing Pages settings. Stop for review if another deployment serves that URL.
 2. Keep `website/` separate from desktop source and distribution artifacts. The workflow belongs at `.github/workflows/cqol-pages.yml`. Change the push branch to the verified default if needed. Select GitHub Actions in Settings → Pages following [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 3. The workflow builds a new `website/_site` from an explicit file list. It uses the repository identity and the Pages URL to set canonical metadata, social image URLs and GitHub links. It refuses unexpected domains. Only the generated directory is uploaded. Local checks can supply `PAGES_URL` and `GITHUB_REPOSITORY` to `node website/tools/build.cjs` in a clean checkout.
-4. The default download state points to the availability section. Only set `HAS_WINDOWS_RELEASE` to `true` after checking that this same repository has a public stable Windows release, its checksums and the correct assets. Review both development preview labels and the FAQ against the release. Never publish an application build as a side effect of deploying this site.
+4. Publish approved Windows preview files separately on GitHub Releases. Verify the public ZIP against its SHA-256 checksum before updating the version in the build script, README and tests. Set `HAS_WINDOWS_RELEASE` to `true` only after verifying the corresponding tag and both assets in this repository. Keep preview and signing notices up to date. To disable downloads set it to `false`, remove the direct release links from this README and run the workflow again.
 5. After deployment check the returned HTTPS URL, the hero, asset paths, demo, GitHub and both download controls. For rollback, revert only the site change in a reviewed commit and run the workflow again. Keep the previous working configuration if Pages already existed.
 
-For the `izekkiel/cqol-site` preview, set `CQOL_TEST_PAGES=1` after building to run the browser tests against the generated project subdirectory. This checks production metadata and repository links without leaving the local test browser.
+For the `izekkiel/cqol-site` preview, set `CQOL_TEST_PAGES=1` and use the same `HAS_WINDOWS_RELEASE` value as the site build. The browser tests check production metadata and download destinations without leaving the local test browser.
