@@ -1,5 +1,7 @@
 # Codex QoL website
 
+![Codex QoL](website/readme.png)
+
 Try the floating widgets for Windows with sample chats in your browser. Drag a panel, use the keyboard controls or choose **Watch demo** to try all four Mission Control layouts. This repository contains only the website. Windows downloads are unavailable during this preview.
 
 This static site contains a local simulation. No production script reads desktop sessions, sends requests for visitor data or uses analytics. GitHub Pages logs visitor IP addresses for security as described in [its hosting documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
@@ -13,7 +15,7 @@ From the repository root use `node website/tools/preview.cjs` with Node 22 or 24
 - `public/index.html` holds the page, FAQ and playground dialog.
 - `public/samples.js` contains the fictional chats, project names, meter values and icons. The starting times are in seconds. `board.js` handles pointer, keyboard and panel behavior. `site.js` drives the tour, mobile menu, dialogs and theme controls.
 - `site.css` and `widgets.css` are the styles. Keep the 64% context sample independent of the 42% hero sample.
-- The crystal comes from the project icon. The custom alpine scene was generated for this site. The self-hosted [Montserrat](https://github.com/google/fonts/tree/main/ofl/montserrat) typeface and [GitHub mark](https://github.com/primer/octicons) ship with their licenses in `public/assets`. The project license is included there too. No third-party code runs in a visitor's browser.
+- The full name, compact CQoL logo, favicon and social preview use the approved v1.1 brand assets. The lettering is outlined Space Grotesk SemiBold. The custom alpine scene was generated for this site. The self-hosted [Montserrat](https://github.com/google/fonts/tree/main/ofl/montserrat) typeface and [GitHub mark](https://github.com/primer/octicons) ship with their licenses in `public/assets`. The project license is included there too. No third-party code runs in a visitor's browser.
 - Run `node website/tests/publish.cjs` to check the allowlist, origin guard, release options and relative URLs using disposable fixtures. Run `node website/tests/render.cjs` and `node website/tests/interactions.cjs` with Playwright available to Node. Set `CQOL_BROWSER` to a Chromium executable if the Playwright browser is unavailable. The tests open a temporary profile and write screenshots under `artifacts/Website`. The static site itself has no npm dependencies.
 
 ## GitHub Pages

@@ -12,7 +12,13 @@ for (const released of [true,false]) {
   const root=path.join(output,"site-"+released);
   build(repo,url,root,released);
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert(html.includes('href="'+url+'"') && html.includes('content="'+url+'assets/social.jpg"'));
+  assert(html.includes('href="'+url+'"') && html.includes('content="'+url+'assets/social.png"'));
+  assert(!html.includes("prism.png") && !html.includes("social.jpg"));
+  assert(html.includes('href="assets/cqol-icon.svg"') && html.includes('alt="Codex QoL"'));
+  for(const name of ["cqol.svg","cqol-short.svg","cqol-icon.svg"]) {
+    const image=fs.readFileSync(path.join(root,"assets",name),"utf8");
+    assert(image.includes('fill-rule="evenodd"')&&!/<script|<image|<text|\shref=/i.test(image));
+  }
   assert.equal((html.match(/data-github href="https:/g)||[]).length,3);
   assert.equal((html.match(/releases\/latest/g)||[]).length,released?2:0);
   assert.equal((html.match(/data-download href="#download"/g)||[]).length,released?0:2);

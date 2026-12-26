@@ -44,8 +44,9 @@ svg { display: block; width: 1.2em; height: 1.2em; flex: none; fill: none; strok
   display: flex; align-items: center;
 }
 .topbar { position: relative; height: 88px; justify-content: space-between; border-bottom: 1px solid #d6e4fe47; z-index: 5; }
-.brand { font: 700 27px/1 var(--display); letter-spacing: -.9px; gap: 12px; padding-left: 4px; }
-.brand img { filter: drop-shadow(0 3px 5px #0002); }
+.brand { flex: none; padding-left: 4px; }
+.brand picture, .brand img { display: block; }
+.brand img { height: 37px; width: auto; }
 nav { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(35px,4.1vw,53px); font-size: 18px; font-weight: 400; }
 nav a, .repo { padding-block: .55em; }
 nav a:hover, .repo:hover, .text-link:hover, summary:hover { color: #a3cdff; }
@@ -115,7 +116,7 @@ details[open] summary::after { content: "−"; }
 details p { padding: 0 29px 22px 3px; color: var(--muted); font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
 code { color: #d9c7ff; font: .94em Consolas, monospace; }
 footer { padding-block: 32px 45px; border-top: 1px solid var(--rule); justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer .brand { font-size: 21px; }
+footer .brand img { height: 30px; }
 footer p { color: #c2cadd; font-size: 15px; text-align: center; }
 body:has(dialog[open]) { overflow: hidden; }
 dialog { background: #11223c; color: var(--ink); padding: 0; border: 1px solid #8baad166; width: min(1110px,96vw); max-width: none; max-height: 94dvh; border-radius: 21px; box-shadow: 0 28px 100px #010819c9; overscroll-behavior: contain; }
@@ -161,8 +162,8 @@ dialog::backdrop { backdrop-filter: blur(8px); background: #020917bc; }
   .tile > span:last-child { font-size: 16px; }
 }
 @media (max-width: 1100px) {
-  .brand { font-size: 23px; gap: 10px; padding: 0; }
-  .brand img { width: 34px; height: 34px; }
+  .brand { padding: 0; }
+  .brand img { height: 32px; }
   .divider { margin-inline: 14px; }
   nav { gap: 23px; font-size: 17px; }
   .hero { min-height: 542px; }
@@ -210,8 +211,7 @@ dialog::backdrop { backdrop-filter: blur(8px); background: #020917bc; }
 @media (max-width: 660px) {
   .pitch { padding-top: 49px; }
   .topbar { height: 67px; }
-  .brand { font-size: 19px; gap: 7px; }
-  .brand img { width: 29px; height: 29px; }
+  .brand img, footer .brand img { height: 28px; }
   .top-actions .button { min-height: 38px; font-size: 14px; border-radius: 10px; padding-inline: 10px; gap: 6px; }
   .top-actions { gap: 5px; }
   .lead { font-size: 20px; }
@@ -250,8 +250,7 @@ dialog::backdrop { backdrop-filter: blur(8px); background: #020917bc; }
 @media (max-width: 360px) {
   .top-actions .button svg { display: none; }
   .top-actions .button { padding: 5px 7px; }
-  .brand { font-size: 17px; }
-  .brand img { width: 25px; height: 25px; }
+  .brand img, footer .brand img { height: 25px; }
   .ctas .button { font-size: 16px; }
   .tile { padding-inline: 8px; }
   #menu { padding-inline: 3px; }

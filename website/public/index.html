@@ -14,7 +14,7 @@
   <meta property="og:description" content="Move, resize and combine floating widgets for the Codex desktop app on Windows.">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Canonical and social image URLs are set by the verified Pages build. -->
-  <link rel="icon" type="image/png" href="assets/prism.png">
+  <link rel="icon" type="image/svg+xml" href="assets/cqol-icon.svg">
   <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="widgets.css">
@@ -28,7 +28,12 @@
   <img src="assets/alpine-1728.webp" srcset="assets/alpine-704.webp 704w, assets/alpine-1024.webp 1024w, assets/alpine-1728.webp 1728w" sizes="(max-width: 660px) 1060px, 100vw" width="1728" height="910" alt="" fetchpriority="high">
 </div>
 <header class="page-width topbar">
-  <a class="brand" href="#top"><img src="assets/prism.png" alt="" width="40" height="40">Codex QoL</a>
+  <a class="brand" href="#top" aria-label="Codex QoL home">
+    <picture>
+      <source media="(max-width: 410px)" srcset="assets/cqol-short.svg" width="395" height="118">
+      <img src="assets/cqol.svg" alt="Codex QoL" width="660" height="118">
+    </picture>
+  </a>
   <nav id="navigation" aria-label="Main">
     <a href="#widgets">Widgets</a><a href="#themes">Themes</a><a href="#faq">FAQ</a>
     <a class="mobile-only repo" data-github href="#download"><img src="assets/github.svg" width="22" height="22" alt=""> GitHub <i data-icon="external"></i></a>
@@ -135,7 +140,7 @@
   </section>
 </main>
 <footer class="page-width">
-  <a class="brand" href="#top"><img src="assets/prism.png" alt="" width="31" height="31">Codex QoL</a>
+  <a class="brand" href="#top" aria-label="Codex QoL home"><img src="assets/cqol-short.svg" alt="CQoL" width="395" height="118"></a>
   <p>Independent open-source project. Unaffiliated with OpenAI.</p>
   <a class="repo" data-github href="#download"><img src="assets/github.svg" width="21" height="21" alt=""> GitHub <i data-icon="external"></i></a>
 </footer>

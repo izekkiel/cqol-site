@@ -24,6 +24,10 @@ run(async({page,out,base,browser})=>{
   async function checkLayout(label) {
     const W=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert(W<=0,label+" overflow");
+    const logo=await find(".topbar .brand img").evaluate(img=>({src:img.currentSrc,compact:innerWidth<=410}));
+    assert(logo.src.endsWith(logo.compact?"/cqol-short.svg":"/cqol.svg"),label+" brand");
+    const a=await box(".topbar .brand"), b=await box(".top-actions");
+    assert(a.x+a.width+6<=b.x,label+" wordmark clearance");
     for(const kind of ["timer","context","mission"]) await within('#hero [data-kind="'+kind+'"]',"#hero");
     const boxes=await find("#hero .widget").evaluateAll(list=>list.map(el=>el.getBoundingClientRect().toJSON()));
     for(let i=0;i<boxes.length;i++) for(const b of boxes.slice(i+1)) {

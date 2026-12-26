@@ -7,8 +7,9 @@ const publicRoot=path.resolve(__dirname,"../public");
 const publish=[
   "index.html","site.css","widgets.css","samples.js","board.js","site.js",
   "assets/alpine-704.webp","assets/alpine-1024.webp","assets/alpine-1728.webp",
-  "assets/prism.png","assets/montserrat.woff2","assets/Montserrat-OFL.txt",
-  "assets/github.svg","assets/Octicons-MIT.txt","assets/social.jpg","assets/LICENSE.txt"
+  "assets/cqol.svg","assets/cqol-short.svg","assets/cqol-icon.svg",
+  "assets/montserrat.woff2","assets/Montserrat-OFL.txt",
+  "assets/github.svg","assets/Octicons-MIT.txt","assets/social.png","assets/LICENSE.txt"
 ];
 function build(repo,site,output,hasRelease=false) {
   if (!/^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9._-]+$/i.test(repo||"") || repo.endsWith("/..") || repo.endsWith("/."))
@@ -28,9 +29,11 @@ function build(repo,site,output,hasRelease=false) {
         .replace("<!-- Canonical and social image URLs are set by the verified Pages build. -->",[
           '<link rel="canonical" href="'+expected+'">',
           '<meta property="og:url" content="'+expected+'">',
-          '<meta property="og:image" content="'+expected+'assets/social.jpg">',
-          '<meta name="twitter:image" content="'+expected+'assets/social.jpg">',
-          '<meta property="og:image:alt" content="Sample Codex QoL widgets above blue alpine hills at dusk.">'
+          '<meta property="og:image" content="'+expected+'assets/social.png">',
+          '<meta name="twitter:image" content="'+expected+'assets/social.png">',
+          '<meta property="og:image:width" content="1280">',
+          '<meta property="og:image:height" content="640">',
+          '<meta property="og:image:alt" content="Codex QoL symbol and wordmark in white on black.">'
         ].join("\n  "))
         .replaceAll('data-github href="#download"','data-github href="'+source+'"')
         .replace("<!-- Verified project link -->",'<a id="release-source" href="'+source+'">View on GitHub</a>')
