@@ -113,12 +113,18 @@
     <h2 id="faq-heading">Common questions</h2>
     <details>
       <summary>What do I need to run it?</summary>
-      <p>Use Windows 11 on an x64 PC with the Codex desktop app. The portable ZIP includes .NET. The website demo works on any device.</p>
+      <p>Use Windows 11 on an x64 PC with the Codex desktop app. Both downloads include .NET. You can try the website demo on any device.</p>
     </details>
     <details>
-      <summary>How do I install a portable build?</summary>
-      <p>Download the Windows ZIP and compare its SHA-256 checksum with the one on the release page. Preview builds are unsigned, so Windows may show a warning. Extract the entire ZIP to a folder you plan to keep. Open <code>CodexQoL.exe</code> with the <code>Packages</code> folder beside it.</p>
+      <summary>How do I install Codex QoL?</summary>
+      <p>Choose <b>Download for Windows</b>. Open <code>CodexQoL-Setup-x64.exe</code>, select <b>Install</b>, then <b>Finish</b>. Setup adds Codex QoL to your Start menu. The desktop shortcut is optional. You don’t need administrator access.</p>
+      <p>This preview is unsigned, so Windows may show a warning. Only use downloads you trust. You can compare either file with the SHA-256 checksums under <a href="#download">Get Codex QoL</a>.</p>
       <p>Open Codex and choose which widgets to show in the dashboard. Select <b>Edit layout</b> to drag and resize them. Use <b>Done</b> to save the arrangement.</p>
+    </details>
+    <details>
+      <summary>Can I still use the portable ZIP?</summary>
+      <p>Yes. Choose <b>Portable ZIP</b>, extract the entire folder and open <code>CodexQoL.exe</code>. Keep the <code>Packages</code> folder beside it.</p>
+      <p>Switching from the ZIP? Your existing settings stay on this PC. If you enabled <b>ChatGPT + CQoL</b>, turn that shortcut off in the portable app first. Quit Codex QoL from the system tray, run the installer and set up the shortcut again in the installed app.</p>
     </details>
     <details>
       <summary>Does it change Codex?</summary>
@@ -136,11 +142,13 @@
     </details>
     <details>
       <summary>Is it free?</summary>
-      <p>Codex QoL is free and MIT licensed. Monitoring makes no additional AI requests. Your usual Codex access and usage limits still apply. The GitHub repository linked here hosts this website. Choose the Windows ZIP on the release page to get the app.</p>
+      <p>Codex QoL is free and MIT licensed. Monitoring makes no additional AI requests. Your usual Codex access and usage limits still apply. The GitHub repository hosts the website, with the Windows installer and portable ZIP attached to the release.</p>
     </details>
     <details>
       <summary>How do I remove it?</summary>
-      <p>If you enabled Launch with CQoL, choose <b>Enhanced Mode → General → Manage shortcuts → Turn off</b> first. Save work, exit Codex QoL from the tray and reopen ChatGPT normally. Delete the extracted app folder. To remove settings, templates and history too, back up anything you want to keep before removing <code>%LOCALAPPDATA%\CodexQoL</code>. Older installs may use <code>%LOCALAPPDATA%\CodexCompanion</code>. Leave your Codex profile intact.</p>
+      <p>If you enabled Launch with CQoL, choose <b>Enhanced Mode → General → Manage shortcuts → Turn off</b> first. Save your work and quit Codex QoL from the system tray.</p>
+      <p>Open <b>Windows Settings → Apps → Installed apps</b>, find <b>Codex QoL</b> and choose <b>Uninstall</b>. For the portable version, delete the extracted app folder.</p>
+      <p>Your settings, Library and history stay on this PC. To remove those too, back up anything you want to keep before removing <code>%LOCALAPPDATA%\CodexQoL</code>. Older installs may use <code>%LOCALAPPDATA%\CodexCompanion</code>. Leave your Codex profile intact.</p>
     </details>
   </section>
 </main>
