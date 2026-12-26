@@ -4,9 +4,9 @@
 
 Try the floating widgets with sample chats on the [Codex QoL website](https://izekkiel.github.io/cqol-site/). Drag a panel, use the keyboard controls or choose **Try the widget playground** to explore all four Mission Control layouts.
 
-[Windows installer](https://github.com/izekkiel/cqol-site/releases/download/v0.2.3/CodexQoL-Setup-x64.exe) · [Portable ZIP](https://github.com/izekkiel/cqol-site/releases/download/v0.2.3/CodexQoL-win-x64.zip) · [Release notes](https://github.com/izekkiel/cqol-site/releases/tag/v0.2.3) · [SHA-256 checksums](https://github.com/izekkiel/cqol-site/releases/download/v0.2.3/Windows-SHA256SUMS.txt)
+[Windows installer](https://github.com/izekkiel/cqol-site/releases/download/v0.2.4/CodexQoL-Setup-x64.exe) · [Portable ZIP](https://github.com/izekkiel/cqol-site/releases/download/v0.2.4/CodexQoL-win-x64.zip) · [Release notes](https://github.com/izekkiel/cqol-site/releases/tag/v0.2.4) · [SHA-256 checksums](https://github.com/izekkiel/cqol-site/releases/download/v0.2.4/Windows-SHA256SUMS.txt)
 
-**Version 0.2.3 for Windows 11 x64** is an unsigned preview. Compare the download with its published checksum. Open **CodexQoL-Setup-x64.exe**, choose **Install**, then **Finish**. Setup adds the app to your Start menu. You can opt into a desktop shortcut. Remove the app through **Windows Settings → Apps → Installed apps**.
+**Version 0.2.4 for Windows 11 x64** is an unsigned preview. Compare the download with its published checksum. Open **CodexQoL-Setup-x64.exe**, choose **Install**, then **Finish**. Setup adds the app to your Start menu. You can opt into a desktop shortcut. Remove the app through **Windows Settings → Apps → Installed apps**.
 
 For the portable version, extract the whole ZIP and open **CodexQoL.exe**. Both downloads include .NET. The repository and GitHub’s automatic source archives contain the website code. The Windows downloads are separate release attachments.
 
