@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f1e38">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <title>Codex QoL — Floating widgets for Windows</title>
+  <meta name="description" content="Track tasks, usage and context across chats with local, customizable widgets for the Codex desktop app on Windows. Try the interactive sample layout.">
+  <meta property="og:title" content="Codex QoL — Your Codex, at a glance.">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Move, resize and combine floating widgets for the Codex desktop app on Windows.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Canonical and social image URLs are set by the verified Pages build. -->
+  <link rel="icon" type="image/png" href="assets/prism.png">
+  <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="widgets.css">
+  <script defer src="samples.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true">
+  <img src="assets/alpine-1728.webp" srcset="assets/alpine-704.webp 704w, assets/alpine-1024.webp 1024w, assets/alpine-1728.webp 1728w" sizes="(max-width: 660px) 1060px, 100vw" width="1728" height="910" alt="" fetchpriority="high">
+</div>
+<header class="page-width topbar">
+  <a class="brand" href="#top"><img src="assets/prism.png" alt="" width="40" height="40">Codex QoL</a>
+  <nav id="navigation" aria-label="Main">
+    <a href="#widgets">Widgets</a><a href="#themes">Themes</a><a href="#faq">FAQ</a>
+    <a class="mobile-only repo" data-github href="#download"><img src="assets/github.svg" width="22" height="22" alt=""> GitHub <i data-icon="external"></i></a>
+  </nav>
+  <div class="top-actions">
+    <a class="repo" data-github href="#download"><img src="assets/github.svg" width="25" height="25" alt=""> GitHub <i data-icon="external"></i></a>
+    <span class="divider"></span>
+    <a class="button outline" data-download href="#download"><i data-icon="download"></i>Download</a>
+    <button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero page-width" aria-labelledby="headline">
+    <div class="pitch">
+      <p class="eyebrow"><span class="dot mint"></span>Free &amp; open source</p>
+      <h1 id="headline">Your Codex,<br><span>at a glance.</span></h1>
+      <p class="lead">Track tasks, usage and context across chats with floating widgets for Windows.</p>
+      <div class="ctas">
+        <a class="button primary" data-download href="#download"><i data-icon="windows"></i>Download for Windows</a>
+        <button class="button outline" id="watch"><i data-icon="play"></i>Watch demo</button>
+      </div>
+      <p class="local">Runs locally <span>·</span> No telemetry</p>
+    </div>
+    <div class="board hero-board" id="hero" role="group" aria-label="Interactive layout with fictional conversations" aria-describedby="key-help">
+      <button class="reset" hidden><i data-icon="reset"></i>Reset layout</button>
+    </div>
+    <p class="sr" id="key-help">Sample data only. Focus a widget and use the arrow keys to move it. Hold Shift with an arrow to resize. Use the header to expand or collapse, or choose widget controls for more options.</p>
+  </section>
+
+  <section id="widgets" class="showcase page-width" aria-labelledby="widgets-heading">
+    <p class="eyebrow">Widgets</p>
+    <h2 id="widgets-heading">Build your own layout</h2>
+    <p class="intro">Move, resize and combine the widgets you need.</p>
+    <div class="tiles">
+      <button class="tile" data-sample="context" aria-haspopup="dialog">
+        <span class="art" id="context-example"></span>
+        <strong>Context window</strong><span>See how much room is left in your chat.</span>
+      </button>
+      <button class="tile" data-sample="limits" aria-haspopup="dialog">
+        <span class="art" id="limits-example"></span>
+        <strong>Usage limits</strong><span>Keep an eye on both limits.</span>
+      </button>
+      <button class="tile" data-sample="agents" aria-haspopup="dialog">
+        <span class="art" id="agents-example"></span>
+        <strong>Subagents</strong><span>Follow parallel work as it happens.</span>
+      </button>
+    </div>
+    <button class="text-link" id="explore" aria-haspopup="dialog">Try the widget playground <i data-icon="arrow"></i></button>
+  </section>
+
+  <section id="themes" class="page-width theme-section" aria-labelledby="themes-heading">
+    <div>
+      <p class="eyebrow">Themes</p>
+      <h2 id="themes-heading">Prism or Pearl?</h2>
+      <p class="intro">Choose a dark or light surface. Your layout stays in place.</p>
+      <div class="segmented" role="group" aria-label="Preview a theme">
+        <button aria-pressed="true" data-theme="prism">Prism</button>
+        <button aria-pressed="false" data-theme="pearl">Pearl</button>
+      </div>
+    </div>
+    <div id="theme-preview" class="scene" aria-label="Sample context widget"></div>
+  </section>
+
+  <section id="download" class="release page-width" aria-labelledby="release-heading">
+    <div>
+      <p class="eyebrow">Windows 11 · x64</p>
+      <h2 id="release-heading">Get Codex QoL</h2>
+      <p id="release-copy">This is a preview. A public Windows download and GitHub repository have yet to be confirmed.</p>
+      <p id="features-note">The demo uses fictional chats. Mission Control is a development preview.</p>
+      <!-- Verified project link -->
+    </div>
+    <button class="button outline" id="try"><i data-icon="play"></i>Try the demo</button>
+  </section>
+
+  <section class="faq page-width" id="faq" aria-labelledby="faq-heading">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-heading">Common questions</h2>
+    <details>
+      <summary>What do I need to run it?</summary>
+      <p>The desktop app targets 64-bit Windows 11 and the Codex desktop app. The portable build includes its .NET runtime. You can try the website demo on any device.</p>
+    </details>
+    <details>
+      <summary>How do I install a portable build?</summary>
+      <p>Use the official project release only. Extract the full Windows zip to its own folder, then open <code>CodexQoL.exe</code>. Preview builds are unsigned, so Windows may show a warning. Verify the source and the published checksum before opening the app.</p>
+      <p>Open Codex and choose which widgets to show in the dashboard. Select <b>Edit layout</b> to drag and resize them. Use <b>Done</b> to save the arrangement.</p>
+    </details>
+    <details>
+      <summary>Does it change Codex?</summary>
+      <p>Standard mode places separate Windows widgets over Codex without changing its installation. An optional experimental mode can temporarily style the Codex interface through a private debugging pipe. This gives the companion additional control while it is connected. You can keep using the widgets in standard mode.</p>
+    </details>
+    <details>
+      <summary>What can it read?</summary>
+      <p>The desktop app reads local session files that can contain chat text. It uses recorded activity, timing and usage signals. Mission Control can also read local chat titles and workspace labels when enabled. Privacy mode replaces these with generic labels. Missing readings are shown as unavailable. Context percentages are estimates.</p>
+      <p>The desktop app has no telemetry. Optional history stays on your PC. This site uses only sample data, has no analytics and cannot see your Codex sessions. GitHub Pages logs IP addresses for security when it serves the site.</p>
+    </details>
+    <details>
+      <summary>Is it free?</summary>
+      <p>Codex QoL is free and open source under the MIT license. Monitoring makes no additional AI requests. Your usual Codex access and usage limits still apply.</p>
+    </details>
+    <details>
+      <summary>How do I remove it?</summary>
+      <p>Exit Codex QoL from the tray, reopen Codex normally if you used experimental styling, and delete the extracted app folder. To remove settings, saved templates and history too, back up anything you want to keep before removing <code>%LOCALAPPDATA%\CodexQoL</code>. Older installs may use <code>%LOCALAPPDATA%\CodexCompanion</code>. Leave your Codex profile intact.</p>
+    </details>
+  </section>
+</main>
+<footer class="page-width">
+  <a class="brand" href="#top"><img src="assets/prism.png" alt="" width="31" height="31">Codex QoL</a>
+  <p>Independent open-source project. Unaffiliated with OpenAI.</p>
+  <a class="repo" data-github href="#download"><img src="assets/github.svg" width="21" height="21" alt=""> GitHub <i data-icon="external"></i></a>
+</footer>
+
+<dialog id="playground" aria-labelledby="demo-heading" aria-describedby="demo-notice">
+  <header class="dialog-head">
+    <div><h2 id="demo-heading">Widget playground</h2><p id="demo-notice">Sample data only. Mission Control is a development preview.</p></div>
+    <button class="close" aria-label="Close demo" autofocus><i data-icon="close"></i></button>
+  </header>
+  <div class="controls">
+    <div class="toggles" role="group" aria-label="Visible widgets"></div>
+    <div class="segmented" role="group" aria-label="Playground theme">
+      <button aria-pressed="true" data-theme="prism">Prism</button>
+      <button aria-pressed="false" data-theme="pearl">Pearl</button>
+    </div>
+  </div>
+  <div class="board scene" id="demo" role="group" aria-label="Widget playground with synthetic data" aria-describedby="key-help"></div>
+  <p class="hint" id="cue" role="status"></p>
+  <div class="play-controls">
+    <button class="button primary" id="play"></button>
+    <button class="button outline" id="replay"><i data-icon="reset"></i>Replay</button>
+    <button class="button outline" id="reset">Reset layout</button>
+    <label class="pick">Mission Control
+      <select id="layout" aria-label="Mission Control layout"><option>Mini</option><option selected>Compact</option><option>Expanded</option><option>Wide</option></select>
+    </label>
+  </div>
+  <p class="how">Drag a header or resize from a corner. On a keyboard, focus a widget and use arrows to move or Shift + arrows to resize.</p>
+</dialog>
+</body>
+</html>
