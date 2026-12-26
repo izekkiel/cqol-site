@@ -111,13 +111,14 @@ run(async({page,out,base,browser})=>{
   }
   for(const a of await find("a").all()) {
     const href=await a.getAttribute("href");
-    assert(href && (href.startsWith("https://github.com/") || await find(href).count()===1));
+    assert(href && (href.startsWith("https://github.com/") || href==="https://izekiel.dev/" || await find(href).count()===1));
   }
+  assert.equal(await find(".portfolio-back").getAttribute("href"),"https://izekiel.dev/");
   if(process.env.CQOL_TEST_PAGES==="1"){
     const repository="https://github.com/izekkiel/cqol-site";
     for(const link of await find("[data-github]").all())
       assert.equal(await link.getAttribute("href"),repository);
-    assert.equal(await find("link[rel=canonical]").getAttribute("href"),"https://izekkiel.github.io/cqol-site/");
+    assert.equal(await find("link[rel=canonical]").getAttribute("href"),"https://izekiel.dev/cqol/");
     if(process.env.HAS_WINDOWS_RELEASE==="true"){
       const assets=repository+"/releases/download/v0.2.5/";
       const links=await find("[data-download],#release-installer").all();

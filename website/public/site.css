@@ -63,6 +63,14 @@ nav a:hover, .repo:hover, .text-link:hover, summary:hover { color: #a3cdff; }
 @media (min-width: 1221px) { .top-actions { margin-right: -9px; } }
 .top-actions .button { min-height: 44px; font-size: 17px; padding-inline: 18px; border-color: #d1e0f58a; }
 .hero { position: relative; min-height: 604px; display: grid; align-items: start; }
+.portfolio-back {
+  position: absolute; top: 18px; left: 6px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  color: var(--muted); font-size: 15px; font-weight: 500; border-radius: 5px;
+}
+.portfolio-back:hover, .portfolio-back:focus-visible { color: #a3cdff; }
+@media (max-width: 1220px) { .portfolio-back { left: 0; } }
+@media (max-width: 960px) { .portfolio-back { top: 3px; font-size: 14px; } }
 .pitch { padding: 109px 0 0 8px; width: 511px; position: relative; z-index: 1; }
 .eyebrow { color: #99c1ff; font-size: 16.5px; line-height: 21px; font-weight: 700; letter-spacing: .177em; text-transform: uppercase; gap: 16px; }
 .dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }

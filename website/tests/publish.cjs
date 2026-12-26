@@ -35,4 +35,24 @@ for (const released of [true,false]) {
   assert(!fs.readdirSync(root,{recursive:true}).some(f=>/\.(cs|exe|zip|csproj|dll|json[l]?)$/i.test(f)));
   assert.throws(()=>build(repo,url,root,released));
 }
-console.log("PASS  Isolated subpath, release states, no-overwrite, origin guards and public file inventory");
+// The portfolio proxies this Pages build. An unconditional meta refresh on
+// the shared HTML would redirect the destination to itself.
+const proxied=path.join(output,"proxied");
+build("izekkiel/cqol-site","https://izekkiel.github.io/cqol-site/",proxied,true);
+const page=fs.readFileSync(path.join(proxied,"index.html"),"utf8");
+assert(page.includes('rel="canonical" href="https://izekiel.dev/cqol/"'));
+assert(page.includes('class="portfolio-back" href="https://izekiel.dev/"'));
+assert(!/http-equiv=["']?refresh/i.test(page) && page.includes('id="download"'));
+const script=new (require("node:vm").Script)(fs.readFileSync(path.join(proxied,"site.js"),"utf8"));
+for(const [hostname,pathname,legacy] of [
+  ["izekkiel.github.io","/cqol-site/",true],["izekkiel.github.io","/cqol-site/index.html",true],
+  ["izekiel.dev","/cqol/",false],["izekkiel.github.io","/another-project/",false]
+]) {
+  let target;
+  const context={location:{hostname,pathname,hash:"#download",replace:url=>target=url},
+    document:{querySelectorAll(){throw Error("normal site initialization");}}};
+  if(legacy) script.runInNewContext(context);
+  else assert.throws(()=>script.runInNewContext(context),/normal site initialization/);
+  assert.equal(target,legacy?"https://izekiel.dev/cqol/#download":undefined);
+}
+console.log("PASS  Isolated subpath, release states, no-overwrite, origin guards, portfolio and safe Pages redirect");

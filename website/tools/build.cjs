@@ -35,10 +35,6 @@ function build(repo,site,output,hasRelease=false) {
     if(!fs.lstatSync(sourcePath).isFile() || fs.realpathSync(sourcePath)!==path.join(fs.realpathSync(publicRoot),file))
       throw Error("Invalid source asset");
     let bytes=fs.readFileSync(sourcePath);
-    if(legacy && file==="site.js") {
-      const redirect='if (location.hostname === "izekkiel.github.io" && ["/cqol-site/", "/cqol-site/index.html"].includes(location.pathname)) location.replace("https://izekiel.dev/cqol/" + location.hash);\n';
-      bytes=Buffer.concat([Buffer.from(redirect),bytes]);
-    }
     if(file==="index.html") {
       let html=bytes.toString("utf8")
         .replace("<!-- Canonical and social image URLs are set by the verified Pages build. -->",[
@@ -59,7 +55,6 @@ function build(repo,site,output,hasRelease=false) {
           '<a id="release-source" href="'+source+'">View on GitHub</a>')
         .replace("This is a preview. A public Windows download and GitHub repository have yet to be confirmed.",
           hasRelease ? "Version "+version+" · Unsigned preview. Open the installer, choose Install, then find Codex QoL in your Start menu." : "This is a preview. A public Windows download is not available on this site yet.");
-      if(legacy) html=html.replace('src="site.js?v=2"','src="site.js?v=3"');
       if(hasRelease) {
         html=html.replaceAll('data-download href="#download"','data-download href="'+windows+'" aria-describedby="release-copy"')
           .replace("<!-- Windows preview details -->",'<div class="downloads"><a class="version-link" href="#download">v'+version+' · Unsigned installer</a>'+

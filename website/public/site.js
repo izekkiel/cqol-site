@@ -1,5 +1,12 @@
 "use strict";
 (() => {
+  // The portfolio serves the same site files. Only the former Pages address
+  // should redirect, keeping links to sections such as #download intact.
+  if(location.hostname==="izekkiel.github.io" &&
+      ["/cqol-site","/cqol-site/","/cqol-site/index.html"].includes(location.pathname)) {
+    location.replace("https://izekiel.dev/cqol/"+location.hash);
+    return;
+  }
   const find=s=>document.querySelector(s);
   const all=s=>[...document.querySelectorAll(s)];
   all("[data-icon]").forEach(i=>i.outerHTML=Samples.icon(i.dataset.icon));
