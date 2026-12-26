@@ -6,6 +6,31 @@ const path=require("node:path");
 const publicRoot=path.resolve(__dirname,"../public");
 // The installer, portable ZIP and checksums share one verified release tag.
 const version="0.2.5";
+// Only the former project Pages site moves. Keep local previews and other
+// deployments independent, and leave existing asset URLs available.
+const formerSite="https://izekkiel.github.io/cqol-site/";
+const destination="https://izekiel.dev/cqol/";
+function redirectPage() {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Codex QoL — Floating widgets for Windows</title>
+  <link rel="canonical" href="${destination}">
+  <meta property="og:url" content="${destination}">
+  <meta property="og:title" content="Codex QoL — Floating widgets for Windows">
+  <meta property="og:image" content="${formerSite}assets/social.png">
+  <script>location.replace("${destination}" + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url=${destination}"></noscript>
+</head>
+<body>
+  <p>Codex QoL has moved to <a href="${destination}">izekiel.dev/cqol/</a>.</p>
+</body>
+</html>
+`;
+}
 const publish=[
   "index.html","site.css","widgets.css","samples.js","board.js","site.js",
   "assets/alpine-704.webp","assets/alpine-1024.webp","assets/alpine-1728.webp",
@@ -31,7 +56,9 @@ function build(repo,site,output,hasRelease=false) {
     if(!fs.lstatSync(sourcePath).isFile() || fs.realpathSync(sourcePath)!==path.join(fs.realpathSync(publicRoot),file))
       throw Error("Invalid source asset");
     let bytes=fs.readFileSync(sourcePath);
-    if(file==="index.html") {
+    if(file==="index.html" && expected===formerSite) {
+      bytes=Buffer.from(redirectPage());
+    } else if(file==="index.html") {
       let html=bytes.toString("utf8")
         .replace("<!-- Canonical and social image URLs are set by the verified Pages build. -->",[
           '<link rel="canonical" href="'+expected+'">',
