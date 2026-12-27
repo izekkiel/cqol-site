@@ -20,12 +20,12 @@ for (const released of [true,false]) {
     assert(image.includes('fill-rule="evenodd"')&&!/<script|<image|<text|\shref=/i.test(image));
   }
   assert.equal((html.match(/data-github href="https:/g)||[]).length,3);
-  const download="https://github.com/"+repo+"/releases/download/v0.2.5/";
+  const download="https://github.com/"+repo+"/releases/download/v0.2.8/";
   assert.equal(html.split('href="'+download+'CodexQoL-Setup-x64.exe"').length-1,released?3:0);
   assert.equal(html.split('href="'+download+'CodexQoL-win-x64.zip"').length-1,released?2:0);
   assert.equal(html.includes('href="'+download+'Windows-SHA256SUMS.txt"'),released);
-  assert.equal(html.includes('href="https://github.com/'+repo+'/releases/tag/v0.2.5"'),released);
-  assert.equal(html.includes("v0.2.5 · Unsigned installer"),released);
+  assert.equal(html.includes('href="https://github.com/'+repo+'/releases/tag/v0.2.8"'),released);
+  assert.equal(html.includes("v0.2.8 · Unsigned installer"),released);
   assert(html.includes("Settings → Updates") && html.includes("asks before opening Setup"));
   assert(html.includes("Update checks send no chats or usage data."));
   assert(!html.includes("Mission Control is a development preview"));
