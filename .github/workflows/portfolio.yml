@@ -1,0 +1,52 @@
+name: Portfolio updates
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+
+jobs:
+  notify:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Notify izekiel.dev
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import { setTimeout as delay } from 'node:timers/promises';
+
+          const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const message = event.head_commit?.message || '';
+          const projects = ['cqol'];
+          // Only a deliberately marked line can become public copy.
+          const note = message.match(/^Portfolio:[ \t]+([^\r\n]+)/im)?.[1].trim() || '';
+          if (note.toLowerCase() === 'skip') process.exit(0);
+          if (message.includes('[portfolio setup]')) projects.length = 0;
+          const body = JSON.stringify({projects, note: Array.from(note).slice(0,110).join('')});
+          const endpoint = 'https://izekiel.dev/api/project-update';
+          const issuer = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          issuer.searchParams.set('audience', endpoint + '#' + createHash('sha256').update(body).digest('hex'));
+          const signed = await fetch(issuer, {
+            headers: {Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN},
+            redirect:'error'
+          });
+          if (!signed.ok) throw Error('GitHub identity request failed (' + signed.status + ')');
+          const {value} = await signed.json();
+          for (let attempt = 0; attempt < 3; attempt++) {
+            const response = await fetch(endpoint, {
+              method:'POST', body, redirect:'error', signal:AbortSignal.timeout(15000),
+              headers: {'Content-Type':'application/json', Authorization:'Bearer '+value}
+            });
+            if (response.status === 204) {
+              console.log(projects.length ? 'Project feed updated.' : 'Connection verified. No announcement published.');
+              break;
+            }
+            if (attempt === 2 || response.status < 500) throw Error('Portfolio notification failed ('+response.status+')');
+            await delay(3000 * (attempt + 1));
+          }
+          NODE
