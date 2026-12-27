@@ -120,7 +120,7 @@ run(async({page,out,base,browser})=>{
       assert.equal(await link.getAttribute("href"),repository);
     assert.equal(await find("link[rel=canonical]").getAttribute("href"),"https://izekiel.dev/cqol/");
     if(process.env.HAS_WINDOWS_RELEASE==="true"){
-      const assets=repository+"/releases/download/v0.2.5/";
+      const assets=repository+"/releases/download/v0.2.8/";
       const links=await find("[data-download],#release-installer").all();
       assert.equal(links.length,3);
       for(const link of links) assert.equal(await link.getAttribute("href"),assets+"CodexQoL-Setup-x64.exe");
@@ -128,7 +128,7 @@ run(async({page,out,base,browser})=>{
       assert.equal(portable.length,2);
       for(const link of portable) assert.equal(await link.getAttribute("href"),assets+"CodexQoL-win-x64.zip");
       assert.equal(await find("#checksum").getAttribute("href"),assets+"Windows-SHA256SUMS.txt");
-      assert.equal(await find("#release-source").getAttribute("href"),repository+"/releases/tag/v0.2.5");
+      assert.equal(await find("#release-source").getAttribute("href"),repository+"/releases/tag/v0.2.8");
       assert((await find("#release-copy").innerText()).includes("Unsigned preview"));
       await tap(".version-link");assert(page.url().endsWith("#download"));
     } else {
