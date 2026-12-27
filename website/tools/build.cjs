@@ -5,7 +5,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const publicRoot=path.resolve(__dirname,"../public");
 // The installer, portable ZIP and checksums share one verified release tag.
-const version="0.2.5";
+const version="0.2.8";
 const publish=[
   "index.html","site.css","widgets.css","samples.js","board.js","site.js",
   "assets/alpine-704.webp","assets/alpine-1024.webp","assets/alpine-1728.webp",
