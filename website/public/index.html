@@ -7,39 +7,70 @@
   <meta name="theme-color" content="#0f1e38">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
-  <title>Codex QoL — Floating widgets for Windows</title>
-  <meta name="description" content="Track tasks, usage and context across chats with local, customizable widgets for the Codex desktop app on Windows. Try the interactive sample layout.">
-  <meta property="og:title" content="Codex QoL — Your Codex, at a glance.">
+  <title>Codex QoL (codexqol) | OpenAI Codex desktop widgets for Windows 11</title>
+  <meta name="description" content="Codex QoL (codexqol) adds free floating widgets to the OpenAI Codex desktop app on Windows 11. Track your context window, usage limits and subagents.">
+  <link rel="canonical" href="https://izekiel.dev/cqol/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:title" content="Codex QoL — Floating widgets for Codex on Windows 11">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Move, resize and combine floating widgets for the Codex desktop app on Windows.">
+  <meta property="og:site_name" content="Izekiel">
+  <meta property="og:url" content="https://izekiel.dev/cqol/">
+  <meta property="og:description" content="Keep your context window, usage limits and subagents in view. Try the demo or download the free Windows 11 utility.">
+  <meta property="og:image" content="https://izekiel.dev/cqol/assets/social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Codex QoL logo and wordmark">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Canonical and social image URLs are set by the verified Pages build. -->
-  <link rel="icon" type="image/svg+xml" href="assets/cqol-icon.svg">
-  <link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=3">
-  <link rel="stylesheet" href="widgets.css">
-  <script defer src="samples.js"></script>
-  <script defer src="board.js"></script>
-  <script defer src="site.js?v=4"></script>
+  <meta name="twitter:creator" content="@izekiel_exe">
+  <meta name="twitter:title" content="Codex QoL — Floating widgets for Codex on Windows 11">
+  <meta name="twitter:description" content="Track context, usage limits and subagents with free floating widgets for the OpenAI Codex desktop app.">
+  <meta name="twitter:image" content="https://izekiel.dev/cqol/assets/social.png">
+  <meta name="twitter:image:alt" content="Codex QoL logo and wordmark">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://izekiel.dev/cqol/#software",
+    "name": "Codex QoL",
+    "alternateName": ["codexqol", "CQoL"],
+    "url": "https://izekiel.dev/cqol/",
+    "image": "https://izekiel.dev/cqol/assets/social.png",
+    "description": "Free floating widgets for the OpenAI Codex desktop app that track your context window, usage limits and subagents.",
+    "operatingSystem": "Windows 11",
+    "applicationCategory": "DeveloperApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {"@type": "Person", "name": "Izekiel", "url": "https://izekiel.dev/"},
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "url": "https://izekiel.dev/cqol/#download"}
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/cqol/assets/cqol-icon.svg">
+  <link rel="preload" href="/cqol/assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cqol/site.css?v=3">
+  <link rel="stylesheet" href="/cqol/widgets.css">
+  <script defer src="/cqol/samples.js"></script>
+  <script defer src="/cqol/board.js"></script>
+  <script defer src="/cqol/site.js?v=4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="sky" aria-hidden="true">
-  <img src="assets/alpine-1728.webp" srcset="assets/alpine-704.webp 704w, assets/alpine-1024.webp 1024w, assets/alpine-1728.webp 1728w" sizes="(max-width: 660px) 1060px, 100vw" width="1728" height="910" alt="" fetchpriority="high">
+  <img src="/cqol/assets/alpine-1728.webp" srcset="/cqol/assets/alpine-704.webp 704w, /cqol/assets/alpine-1024.webp 1024w, /cqol/assets/alpine-1728.webp 1728w" sizes="(max-width: 660px) 1060px, 100vw" width="1728" height="910" alt="" fetchpriority="high">
 </div>
 <header class="page-width topbar">
   <a class="brand" href="#top" aria-label="Codex QoL home">
     <picture>
-      <source media="(max-width: 410px)" srcset="assets/cqol-short.svg" width="395" height="118">
-      <img src="assets/cqol.svg" alt="Codex QoL" width="660" height="118">
+      <source media="(max-width: 410px)" srcset="/cqol/assets/cqol-short.svg" width="395" height="118">
+      <img src="/cqol/assets/cqol.svg" alt="Codex QoL" width="660" height="118">
     </picture>
   </a>
   <nav id="navigation" aria-label="Main">
     <a href="#widgets">Widgets</a><a href="#themes">Themes</a><a href="#faq">FAQ</a>
-    <a class="mobile-only repo" data-github href="#download"><img src="assets/github.svg" width="22" height="22" alt=""> GitHub <i data-icon="external"></i></a>
+    <a class="mobile-only repo" data-github href="#download"><img src="/cqol/assets/github.svg" width="22" height="22" alt=""> GitHub <i data-icon="external"></i></a>
   </nav>
   <div class="top-actions">
-    <a class="repo" data-github href="#download"><img src="assets/github.svg" width="25" height="25" alt=""> GitHub <i data-icon="external"></i></a>
+    <a class="repo" data-github href="#download"><img src="/cqol/assets/github.svg" width="25" height="25" alt=""> GitHub <i data-icon="external"></i></a>
     <span class="divider"></span>
     <a class="button outline" data-download href="#download"><i data-icon="download"></i>Download</a>
     <button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><i data-icon="menu"></i></button>
@@ -54,7 +85,7 @@
     <div class="pitch">
       <p class="eyebrow"><span class="dot mint"></span>Free · MIT licensed</p>
       <h1 id="headline">Your Codex,<br><span>at a glance.</span></h1>
-      <p class="lead">Track tasks, usage and context across chats with floating widgets for Windows.</p>
+      <p class="lead">Track context, usage limits and subagents with floating widgets for Windows 11.</p>
       <div class="ctas">
         <a class="button primary" data-download href="#download"><i data-icon="windows"></i>Download for Windows</a>
       </div>
@@ -116,6 +147,10 @@
     <p class="eyebrow">FAQ</p>
     <h2 id="faq-heading">Common questions</h2>
     <details>
+      <summary>Are codexqol and CQoL the same app?</summary>
+      <p>Yes. Both names refer to Codex QoL, an independent widget utility for the OpenAI Codex desktop app.</p>
+    </details>
+    <details>
       <summary>What do I need to run it?</summary>
       <p>Use Windows 11 on an x64 PC with the Codex desktop app. Both downloads include .NET. You can try the website demo on any device.</p>
     </details>
@@ -164,9 +199,9 @@
   </section>
 </main>
 <footer class="page-width">
-  <a class="brand" href="#top" aria-label="Codex QoL home"><img src="assets/cqol-short.svg" alt="CQoL" width="395" height="118"></a>
+  <a class="brand" href="#top" aria-label="Codex QoL home"><img src="/cqol/assets/cqol-short.svg" alt="CQoL" width="395" height="118"></a>
   <p>Independent project. Unaffiliated with OpenAI.</p>
-  <a class="repo" data-github href="#download"><img src="assets/github.svg" width="21" height="21" alt=""> GitHub <i data-icon="external"></i></a>
+  <a class="repo" data-github href="#download"><img src="/cqol/assets/github.svg" width="21" height="21" alt=""> GitHub <i data-icon="external"></i></a>
 </footer>
 
 <dialog id="playground" aria-labelledby="demo-heading" aria-describedby="demo-notice">

@@ -35,17 +35,14 @@ function build(repo,site,output,hasRelease=false) {
     if(!fs.lstatSync(sourcePath).isFile() || fs.realpathSync(sourcePath)!==path.join(fs.realpathSync(publicRoot),file))
       throw Error("Invalid source asset");
     let bytes=fs.readFileSync(sourcePath);
+    // Our preview mounts /cqol/. GitHub Pages mounts the repository name.
+    if (file==="index.html" || file.endsWith(".css")) {
+      const base=new URL(expected).pathname;
+      bytes=Buffer.from(bytes.toString("utf8").replace(/(["'( ])\/cqol\//g,"$1"+base));
+    }
     if(file==="index.html") {
       let html=bytes.toString("utf8")
-        .replace("<!-- Canonical and social image URLs are set by the verified Pages build. -->",[
-          '<link rel="canonical" href="'+canonical+'">',
-          '<meta property="og:url" content="'+canonical+'">',
-          '<meta property="og:image" content="'+expected+'assets/social.png">',
-          '<meta name="twitter:image" content="'+expected+'assets/social.png">',
-          '<meta property="og:image:width" content="1280">',
-          '<meta property="og:image:height" content="640">',
-          '<meta property="og:image:alt" content="Codex QoL symbol and wordmark in white on black.">'
-        ].join("\n  "))
+        .replaceAll("https://izekiel.dev/cqol/",canonical)
         .replaceAll('data-github href="#download"','data-github href="'+source+'"')
         .replace("<!-- Verified project link -->",hasRelease?
           '<div class="release-links"><a id="release-installer" href="'+windows+'">Windows installer</a>'+

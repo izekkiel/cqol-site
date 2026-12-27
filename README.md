@@ -2,7 +2,7 @@
 
 ![Codex QoL](website/readme.png)
 
-Try the floating widgets with sample chats on the [Codex QoL website](https://izekkiel.github.io/cqol-site/). Drag a panel, use the keyboard controls or choose **Try the widget playground** to explore all four Mission Control layouts.
+[Codex QoL — Codex desktop widgets for Windows 11](https://izekiel.dev/cqol/) lets you track your context window, usage limits and subagents in floating widgets. Try the interactive demo with sample chats before downloading.
 
 [Windows installer](https://github.com/izekkiel/cqol-site/releases/download/v0.2.8/CodexQoL-Setup-x64.exe) · [Portable ZIP](https://github.com/izekkiel/cqol-site/releases/download/v0.2.8/CodexQoL-win-x64.zip) · [Release notes](https://github.com/izekkiel/cqol-site/releases/tag/v0.2.8) · [SHA-256 checksums](https://github.com/izekkiel/cqol-site/releases/download/v0.2.8/Windows-SHA256SUMS.txt)
 
@@ -16,7 +16,7 @@ This static site contains a local simulation. No production script reads desktop
 
 ## Local preview
 
-From the repository root use `node website/tools/preview.cjs` with Node 22 or 24. Open [the local preview](http://127.0.0.1:8173/cqol/) in a browser. Pass a port as the last argument to change it. The server binds to loopback. The public files also use relative paths for a repository subdirectory. The unconfigured preview directs the GitHub and download controls to the local availability notice.
+From the repository root use `node website/tools/preview.cjs` with Node 22 or 24. Open [the local preview](http://127.0.0.1:8173/cqol/) in a browser. Pass a port as the last argument to change it. The server binds to loopback. The source uses root-relative /cqol/ assets. The Pages build and portfolio proxy adapt them to their respective mount points. The unconfigured preview directs the GitHub and download controls to the local availability notice.
 
 ## Editing and testing
 
@@ -24,7 +24,7 @@ From the repository root use `node website/tools/preview.cjs` with Node 22 or 24
 - `public/samples.js` contains the fictional chats, project names, meter values and icons. The starting times are in seconds. `board.js` handles pointer, keyboard and panel behavior. `site.js` drives the tour, mobile menu, dialogs and theme controls.
 - `site.css` and `widgets.css` are the styles. Keep the 64% context sample independent of the 42% hero sample.
 - The full name, compact CQoL logo, favicon and social preview use the approved v1.1 brand assets. The lettering is outlined Space Grotesk SemiBold. The custom alpine scene was generated for this site. The self-hosted [Montserrat](https://github.com/google/fonts/tree/main/ofl/montserrat) typeface and [GitHub mark](https://github.com/primer/octicons) ship with their licenses in `public/assets`. The project license is included there too. No third-party code runs in a visitor's browser.
-- Run `node website/tests/publish.cjs` to check the allowlist, origin guard, release options and relative URLs using disposable fixtures. Run `node website/tests/render.cjs` and `node website/tests/interactions.cjs` with Playwright available to Node. Set `CQOL_BROWSER` to a Chromium executable if the Playwright browser is unavailable. The tests open a temporary profile and write screenshots under `artifacts/Website`. The static site itself has no npm dependencies.
+- Run `node website/tests/publish.cjs` to check the allowlist, origin guard, release options and root-relative URLs using disposable fixtures. Run `node website/tests/render.cjs` and `node website/tests/interactions.cjs` with Playwright available to Node. Set `CQOL_BROWSER` to a Chromium executable if the Playwright browser is unavailable. The tests open a temporary profile and write screenshots under `artifacts/Website`. The static site itself has no npm dependencies.
 
 ## GitHub Pages
 

@@ -14,7 +14,7 @@ for (const released of [true,false]) {
   const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
   assert(html.includes('href="'+url+'"') && html.includes('content="'+url+'assets/social.png"'));
   assert(!html.includes("prism.png") && !html.includes("social.jpg"));
-  assert(html.includes('href="assets/cqol-icon.svg"') && html.includes('alt="Codex QoL"'));
+  assert(html.includes('href="/sample-site/assets/cqol-icon.svg"') && html.includes('alt="Codex QoL"'));
   for(const name of ["cqol.svg","cqol-short.svg","cqol-icon.svg"]) {
     const image=fs.readFileSync(path.join(root,"assets",name),"utf8");
     assert(image.includes('fill-rule="evenodd"')&&!/<script|<image|<text|\shref=/i.test(image));
@@ -31,7 +31,10 @@ for (const released of [true,false]) {
   assert(!html.includes("Mission Control is a development preview"));
   if(!released) assert(!html.includes("/releases/"));
   assert.equal((html.match(/data-download href="#download"/g)||[]).length,released?0:2);
-  for (const match of html.matchAll(/(?:src|href)="(?!https?:|#)([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1].split("?")[0])));
+  for (const match of html.matchAll(/(?:src|href)="(?!https:|#)([^"]+)"/g)) {
+    assert(match[1].startsWith("/sample-site/"),match[1]);
+    assert(fs.existsSync(path.join(root,match[1].slice("/sample-site/".length).split("?")[0])));
+  }
   assert(!fs.readdirSync(root,{recursive:true}).some(f=>/\.(cs|exe|zip|csproj|dll|json[l]?)$/i.test(f)));
   assert.throws(()=>build(repo,url,root,released));
 }
@@ -41,6 +44,27 @@ const proxied=path.join(output,"proxied");
 build("izekkiel/cqol-site","https://izekkiel.github.io/cqol-site/",proxied,true);
 const page=fs.readFileSync(path.join(proxied,"index.html"),"utf8");
 assert(page.includes('rel="canonical" href="https://izekiel.dev/cqol/"'));
+assert.equal(page.match(/rel="canonical"/g).length,1);
+assert(!/noindex|nofollow/i.test(page));
+for (const tag of ["og:image","twitter:image"])
+  assert(page.includes('"'+tag+'" content="https://izekiel.dev/cqol/assets/social.png"'));
+const app=JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+assert.equal(app["@type"],"SoftwareApplication");
+assert.equal(app.name,"Codex QoL");
+assert.deepEqual(app.alternateName,["codexqol","CQoL"]);
+assert.equal(app.operatingSystem,"Windows 11");
+assert.equal(app.applicationCategory,"DeveloperApplication");
+assert.equal(app.license,"https://opensource.org/licenses/MIT");
+assert.equal(app.offers.price,0);
+assert.equal(app.url,"https://izekiel.dev/cqol/");
+assert(page.split("</head>")[1].includes("codexqol"));
+const css=fs.readFileSync(path.join(proxied,"site.css"),"utf8");
+for(const file of [...page.matchAll(/(?:href|src|srcset)="([^"]+)"/g)].flatMap(m=>m[1].split(", ").map(s=>s.split(" ")[0])).concat(
+  [...css.matchAll(/url\(["']?([^"')]+)/g)].map(m=>m[1]))) {
+  if(file.startsWith("https://")||file.startsWith("#"))continue;
+  assert(file.startsWith("/cqol-site/"),file);
+  assert(fs.existsSync(path.join(proxied,file.slice("/cqol-site/".length).split("?")[0])),file);
+}
 assert(page.includes('class="portfolio-back" href="https://izekiel.dev/"'));
 assert(!/http-equiv=["']?refresh/i.test(page) && page.includes('id="download"'));
 const script=new (require("node:vm").Script)(fs.readFileSync(path.join(proxied,"site.js"),"utf8"));
