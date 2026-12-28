@@ -4,9 +4,11 @@
 
 [Codex QoL — Codex desktop widgets for Windows 11](https://izekiel.dev/cqol/) lets you track your context window, usage limits and subagents in floating widgets. Try the interactive demo with sample chats before downloading.
 
-[Windows installer](https://github.com/izekkiel/cqol-site/releases/download/v0.2.8/CodexQoL-Setup-x64.exe) · [Portable ZIP](https://github.com/izekkiel/cqol-site/releases/download/v0.2.8/CodexQoL-win-x64.zip) · [Release notes](https://github.com/izekkiel/cqol-site/releases/tag/v0.2.8) · [SHA-256 checksums](https://github.com/izekkiel/cqol-site/releases/download/v0.2.8/Windows-SHA256SUMS.txt)
+[Windows installer](https://github.com/izekkiel/cqol-site/releases/download/v0.2.9/CodexQoL-Setup-x64.exe) · [Portable ZIP](https://github.com/izekkiel/cqol-site/releases/download/v0.2.9/CodexQoL-win-x64.zip) · [Release notes](https://github.com/izekkiel/cqol-site/releases/tag/v0.2.9) · [SHA-256 checksums](https://github.com/izekkiel/cqol-site/releases/download/v0.2.9/Windows-SHA256SUMS.txt)
 
-**Version 0.2.8 for Windows 11 x64** is an unsigned preview. Compare the download with its published checksum. Open **CodexQoL-Setup-x64.exe**, choose **Install**, then **Finish**. Setup adds the app to your Start menu. You can opt into a desktop shortcut. Remove the app through **Windows Settings → Apps → Installed apps**.
+**Version 0.2.9 for Windows 11 x64** is an unsigned preview. Compare the download with its published checksum. Open **CodexQoL-Setup-x64.exe**, choose **Install**, then **Finish**. Setup adds the app to your Start menu. You can opt into a desktop shortcut. Remove the app through **Windows Settings → Apps → Installed apps**.
+
+**New in 0.2.9** — Enable **Snipping tool** under Widgets. Click Snip and drag to select a region. Enhanced Mode can attach it to a verified local chat draft. Otherwise, paste with Ctrl+V. Closing the dashboard now keeps CQoL running until you choose **Exit** from the tray.
 
 **Updating from an earlier version?** From 0.2.5 or later, open **Settings → Updates → Check for updates**. On older versions, save your work, quit Codex QoL from the system tray and run the latest installer once. In **Overview** or **Settings → Updates**, choose daily checks for GitHub releases, including previews. You can also check manually. GitHub receives standard request information such as your IP address. Update checks send no chat or usage data. You choose when to download the installer. Codex QoL checks it against GitHub’s SHA-256 digest and asks before starting Setup.
 
